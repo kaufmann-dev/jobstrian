@@ -44,7 +44,7 @@
 </script>
 
 <Dialog.Root bind:open onOpenChangeComplete={(isOpen) => !isOpen && onclose()}>
-	<Dialog.Content class="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+	<Dialog.Content class="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
 		<form method="POST" action="?/saveSearch" {@attach enhanceAttachment} class="grid gap-5">
 			<Dialog.Header>
 				<Dialog.Title>{editing ? 'Suche bearbeiten' : 'Neue Suche starten'}</Dialog.Title>

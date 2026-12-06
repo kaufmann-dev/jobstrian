@@ -61,7 +61,7 @@
 </script>
 
 <Dialog.Root bind:open onOpenChangeComplete={(isOpen) => !isOpen && onclose()}>
-	<Dialog.Content class="max-h-[90vh] overflow-y-auto sm:max-w-md">
+	<Dialog.Content class="max-h-[90dvh] overflow-y-auto sm:max-w-md">
 		<form method="POST" action="?/setStatus" {@attach enhanceAttachment} class="grid gap-5">
 			<Dialog.Header>
 				<Dialog.Title>Status ändern</Dialog.Title>

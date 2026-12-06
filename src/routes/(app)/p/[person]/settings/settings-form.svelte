@@ -1166,7 +1166,7 @@
 </form>
 
 <Dialog.Root bind:open={previewOpen}>
-	<Dialog.Content class="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
+	<Dialog.Content class="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
 		<Dialog.Header>
 			<Dialog.Title>Profil aus Lebenslauf aktualisieren</Dialog.Title>
 			<Dialog.Description>
@@ -1229,7 +1229,7 @@
 </Dialog.Root>
 
 <Dialog.Root bind:open={searchPreviewOpen}>
-	<Dialog.Content class="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
+	<Dialog.Content class="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
 		<Dialog.Header>
 			<Dialog.Title>Suchkonfiguration prüfen</Dialog.Title>
 			<Dialog.Description>
@@ -1298,7 +1298,7 @@
 </Dialog.Root>
 
 <Dialog.Root bind:open={rankingCriteriaPreviewOpen}>
-	<Dialog.Content class="max-h-[90vh] overflow-y-auto sm:max-w-4xl">
+	<Dialog.Content class="max-h-[90dvh] overflow-y-auto sm:max-w-4xl">
 		<Dialog.Header>
 			<Dialog.Title>Bewertungskriterien prüfen</Dialog.Title>
 			<Dialog.Description>

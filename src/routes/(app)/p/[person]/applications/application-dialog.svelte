@@ -71,7 +71,7 @@
 </script>
 
 <Dialog.Root bind:open onOpenChangeComplete={(isOpen) => !isOpen && onclose()}>
-	<Dialog.Content class="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+	<Dialog.Content class="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
 		<form method="POST" action="?/saveApplication" {@attach enhanceAttachment} class="grid gap-5">
 			<Dialog.Header>
 				<Dialog.Title>{editing ? 'Bewerbung bearbeiten' : 'Bewerbung hinzufügen'}</Dialog.Title>
