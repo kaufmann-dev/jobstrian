@@ -700,17 +700,15 @@
 		{#if selected}
 			<Sheet.Header>
 				<Sheet.Title>{selected.name}</Sheet.Title>
-				<Sheet.Description
-					>{fmtCategory(selected.category)} · {fmtDistance(
-						selected.distanceMeters
-					)}</Sheet.Description
-				>
+				<Sheet.Description>
+					{fmtCategory(selected.category)} · {fmtDistance(selected.distanceMeters)}
+				</Sheet.Description>
 			</Sheet.Header>
 			<div class="space-y-5 px-4 pb-4">
 				<div class="flex flex-wrap gap-2">
-					{#if selected.rankScore != null}<Badge class={rankScoreClass(selected.rankScore)}
-							>Score {selected.rankScore}</Badge
-						>{/if}
+					{#if selected.rankScore != null}<Badge class={rankScoreClass(selected.rankScore)}>
+							Score {selected.rankScore}
+						</Badge>{/if}
 					{#if selected.hasActivePosting}<Badge variant="secondary">hat Ausschreibung</Badge>{/if}
 					<Badge variant="outline">{STATUS_LABELS[selected.status] ?? selected.status}</Badge>
 				</div>
@@ -795,8 +793,9 @@
 								<button
 									class="flex items-center gap-2 underline"
 									onclick={() => copy(selected!.email!, 'E-Mail')}
-									><Mail class="size-4" />{selected.email}</button
 								>
+									<Mail class="size-4" />{selected.email}
+								</button>
 							{:else}
 								<p class="flex items-center gap-2 text-muted-foreground">
 									<Mail class="size-4" /> Keine E-Mail
@@ -832,19 +831,19 @@
 				<CreateApplicationButton person={slug} kind="lead" id={selected.id} class="w-full" />
 				<div class="flex flex-wrap gap-2">
 					{#if selected.status !== 'new'}
-						<Button variant="outline" onclick={() => setStatus(selected!, 'new')}
-							>Zurücksetzen</Button
-						>
+						<Button variant="outline" onclick={() => setStatus(selected!, 'new')}>
+							Zurücksetzen
+						</Button>
 					{/if}
 					{#if selected.status !== 'contacted'}
-						<Button variant="outline" onclick={() => setStatus(selected!, 'contacted')}
-							>Kontaktiert</Button
-						>
+						<Button variant="outline" onclick={() => setStatus(selected!, 'contacted')}>
+							Kontaktiert
+						</Button>
 					{/if}
 					{#if selected.status !== 'ignored'}
-						<Button variant="ghost" onclick={() => setStatus(selected!, 'ignored')}
-							>Ignorieren</Button
-						>
+						<Button variant="ghost" onclick={() => setStatus(selected!, 'ignored')}>
+							Ignorieren
+						</Button>
 					{/if}
 				</div>
 				{#if selected.draftBody}
@@ -857,8 +856,9 @@
 									variant="outline"
 									size="icon"
 									onclick={() => copy(selected!.draftSubject ?? '', 'Betreff')}
-									><Copy class="size-4" /></Button
 								>
+									<Copy class="size-4" />
+								</Button>
 							</div>
 						</div>
 						<div class="space-y-1">
@@ -875,9 +875,9 @@
 							</a>
 						{/if}
 						<div class="flex flex-col gap-2">
-							<Button class="w-full" onclick={() => copy(selected!.draftBody ?? '', 'Nachricht')}
-								><Copy class="size-4" />Text kopieren</Button
-							>
+							<Button class="w-full" onclick={() => copy(selected!.draftBody ?? '', 'Nachricht')}>
+								<Copy class="size-4" />Text kopieren
+							</Button>
 
 							{#if selected.email}
 								<Button class="w-full" variant="outline" href={mailtoHref(selected)}>

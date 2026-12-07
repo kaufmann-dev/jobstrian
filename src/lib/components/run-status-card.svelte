@@ -97,9 +97,9 @@
 				{#if meta || actions}
 					<div class="order-2 flex shrink-0 items-center gap-2 sm:order-3">
 						{#if meta}
-							<span class="text-xs whitespace-nowrap text-muted-foreground tabular-nums"
-								>{meta}</span
-							>
+							<span class="text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+								{meta}
+							</span>
 						{/if}
 						{@render actions?.()}
 					</div>
@@ -180,9 +180,9 @@
 											</div>
 											{#if phase.failed > 0 || phase.skipped > 0}
 												<p class="pl-[26px] text-xs text-muted-foreground">
-													{#if phase.failed > 0}<span class="text-amber-600 dark:text-amber-400"
-															>{phase.failed} fehlgeschlagen</span
-														>{/if}{#if phase.failed > 0 && phase.skipped > 0}
+													{#if phase.failed > 0}<span class="text-amber-600 dark:text-amber-400">
+															{phase.failed} fehlgeschlagen
+														</span>{/if}{#if phase.failed > 0 && phase.skipped > 0}
 														·
 													{/if}{#if phase.skipped > 0}{phase.skipped}
 														übersprungen{/if}

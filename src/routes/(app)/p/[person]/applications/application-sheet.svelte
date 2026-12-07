@@ -132,8 +132,9 @@
 				<dd>
 					{formatDate(application.appliedOn)}
 					{#if application.daysSinceApplied !== null}
-						<span class="text-muted-foreground">· {daysAgoLabel(application.daysSinceApplied)}</span
-						>
+						<span class="text-muted-foreground">
+							· {daysAgoLabel(application.daysSinceApplied)}
+						</span>
 					{/if}
 				</dd>
 

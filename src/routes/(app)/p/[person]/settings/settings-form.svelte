@@ -942,9 +942,9 @@
 									bind:value={$formData.resendFromLocalPart}
 									placeholder="bewerbung"
 								/>
-								<span class="text-sm text-muted-foreground"
-									>@{$formData.resendDomain || 'domain'}</span
-								>
+								<span class="text-sm text-muted-foreground">
+									@{$formData.resendDomain || 'domain'}
+								</span>
 							</div>
 						{/snippet}
 					</Form.Control>
@@ -1056,9 +1056,9 @@
 							{#each emailDomain.records as record (`${record.type}-${record.name}-${record.value}`)}
 								<Table.Row>
 									<Table.Cell class="font-medium">{record.type}</Table.Cell>
-									<Table.Cell class="max-w-36 truncate" title={record.name}
-										>{record.name}</Table.Cell
-									>
+									<Table.Cell class="max-w-36 truncate" title={record.name}>
+										{record.name}
+									</Table.Cell>
 									<Table.Cell class="max-w-64 truncate font-mono text-xs" title={record.value}>
 										{record.value}
 									</Table.Cell>
@@ -1280,9 +1280,9 @@
 			</p>
 		</div>
 		<Dialog.Footer>
-			<Button variant="outline" onclick={() => (rankingCriteriaIntentOpen = false)}
-				>Abbrechen</Button
-			>
+			<Button variant="outline" onclick={() => (rankingCriteriaIntentOpen = false)}>
+				Abbrechen
+			</Button>
 
 			<Button
 				disabled={rankingCriteriaPreviewBusy ||
@@ -1311,9 +1311,9 @@
 			bind:selected={selectedRankingCriteriaFields}
 		/>
 		<Dialog.Footer>
-			<Button variant="outline" onclick={() => (rankingCriteriaPreviewOpen = false)}
-				>Abbrechen</Button
-			>
+			<Button variant="outline" onclick={() => (rankingCriteriaPreviewOpen = false)}>
+				Abbrechen
+			</Button>
 
 			<Button
 				disabled={rankingCriteriaApplyBusy || selectedRankingCriteriaFields.length === 0}

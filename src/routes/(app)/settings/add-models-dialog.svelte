@@ -129,9 +129,9 @@
 			{#if loadError}
 				<p class="text-sm text-destructive" role="alert">
 					{loadError}
-					<span class="text-muted-foreground"
-						>Du kannst den Modellnamen unten manuell eingeben.</span
-					>
+					<span class="text-muted-foreground">
+						Du kannst den Modellnamen unten manuell eingeben.
+					</span>
 				</p>
 			{/if}
 		</div>

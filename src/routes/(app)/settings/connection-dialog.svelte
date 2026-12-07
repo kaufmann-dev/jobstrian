@@ -152,9 +152,9 @@
 						/>
 					{/snippet}
 				</Form.Control>
-				<Form.Description
-					>Der Key wird nur auf dem Server gespeichert und nie angezeigt.</Form.Description
-				>
+				<Form.Description>
+					Der Key wird nur auf dem Server gespeichert und nie angezeigt.
+				</Form.Description>
 				<Form.FieldErrors />
 			</Form.Field>
 			<div class="grid gap-4 sm:grid-cols-2">

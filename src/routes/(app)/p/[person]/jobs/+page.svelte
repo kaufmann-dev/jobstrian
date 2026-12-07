@@ -235,9 +235,9 @@
 					selected = null;
 				}}
 			>
-				<Select.Trigger aria-label="Portal" class="min-h-10 w-full lg:min-h-8 lg:w-fit"
-					>{sourceFilter === 'all' ? 'Alle Portale' : SOURCE_LABELS[sourceFilter]}</Select.Trigger
-				>
+				<Select.Trigger aria-label="Portal" class="min-h-10 w-full lg:min-h-8 lg:w-fit">
+					{sourceFilter === 'all' ? 'Alle Portale' : SOURCE_LABELS[sourceFilter]}
+				</Select.Trigger>
 				<Select.Content>
 					<Select.Item value="all">Alle Portale</Select.Item>
 					{#each Object.entries(SOURCE_LABELS) as [id, label] (id)}
