@@ -8,6 +8,7 @@ Derive final commands from `package.json`, `pnpm-workspace.yaml`, and `drizzle.c
 pnpm install
 pnpm dev                     # Local development
 pnpm check                   # Run before finishing Svelte/TS changes
+pnpm lint                    # Prettier check + ESLint
 pnpm build                   # Run before finishing deployment/routing/server changes
 pnpm test                    # If defined in package.json
 pnpm exec vitest run         # If Vitest is configured without a test script
