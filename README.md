@@ -73,12 +73,7 @@ Each person sends from their own address with their own Resend settings in `/p/<
 
 ## MCP Server
 
-Jobstrian is an OAuth 2.1 authorization server and stateless Streamable HTTP MCP server (`POST {ORIGIN}/mcp`):
-
-```bash
-claude mcp add --transport http jobstrian https://<your-domain>/mcp
-codex mcp add jobstrian --url https://<your-domain>/mcp
-```
+Jobstrian is an OAuth 2.1 authorization server and stateless Streamable HTTP MCP server. Add `https://<your-domain>/mcp` as a remote MCP server in your AI agent; **App-Einstellungen → Verbundene Apps** shows the URL to copy.
 
 Clients register dynamically or via Client ID Metadata Documents and authenticate through OIDC plus the consent screen (manage or revoke under **App-Einstellungen → Verbundene Apps**). Discovery lives at `/.well-known/oauth-protected-resource/mcp` and `/.well-known/oauth-authorization-server/api/auth`.
 

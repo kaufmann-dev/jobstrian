@@ -20,11 +20,6 @@
 	let revokeForm = $state<HTMLFormElement | null>(null);
 	let revoking = $state(false);
 
-	const commands = $derived([
-		{ label: 'Claude Code', command: `claude mcp add --transport http jobstrian ${mcpUrl}` },
-		{ label: 'Codex', command: `codex mcp add jobstrian --url ${mcpUrl}` }
-	]);
-
 	async function copy(text: string, what: string) {
 		try {
 			await navigator.clipboard.writeText(text);
@@ -44,8 +39,7 @@
 	<Card.Header>
 		<Card.Title>Verbundene Apps</Card.Title>
 		<Card.Description>
-			Hier siehst du KI-Anwendungen (z. B. Claude), die über MCP auf deine Bewerbungen zugreifen
-			dürfen.
+			Hier siehst du KI-Anwendungen, die über MCP auf deine Bewerbungen zugreifen dürfen.
 		</Card.Description>
 	</Card.Header>
 	<Card.Content class="space-y-6">
@@ -70,28 +64,11 @@
 						<Copy />
 					</Button>
 				</div>
+				<p class="text-sm text-muted-foreground">
+					Füge diese URL in deinem KI-Agenten als Remote-MCP-Server (Streamable HTTP) hinzu.
+					Anmeldung und Freigabe erfolgen danach im Browser.
+				</p>
 			</div>
-			{#each commands as { label, command } (label)}
-				<div class="space-y-2">
-					<p class="text-sm font-medium">{label}</p>
-					<div class="flex items-start gap-2">
-						<code
-							class="min-w-0 flex-1 overflow-x-auto rounded-xl bg-muted px-3 py-2 font-mono text-xs whitespace-nowrap"
-						>
-							{command}
-						</code>
-						<Button
-							variant="outline"
-							size="icon"
-							aria-label={`Befehl für ${label} kopieren`}
-							title={`Befehl für ${label} kopieren`}
-							onclick={() => copy(command, 'Befehl')}
-						>
-							<Copy />
-						</Button>
-					</div>
-				</div>
-			{/each}
 		</div>
 
 		<div class="space-y-3 border-t pt-6">
