@@ -211,6 +211,12 @@ Avoid these legacy Svelte features in new or refactored code:
 - **MCP**: `src/routes/mcp/+server.ts` serves stateless Streamable HTTP; tools are registered in `src/lib/server/mcp/tools.ts` and each must be listed in `TOOL_SCOPES` (`scopes.ts`). Read tools carry `readOnlyHint`, deleting tools `destructiveHint`; tool errors that are safe to show use `ServiceError`.
 - **DB-backed tests**: `service.db.spec.ts` runs only when `TEST_DATABASE_URL` and `DATABASE_URL` both point at the same migrated scratch database. Run unit tests with `NODE_ENV=test` if the shell exports `NODE_ENV=production`.
 
+## Scraping
+
+- When a source returns no listings without an error, compare its URL and selectors with the live page first. Portals redesign, and some answer an old URL with a small meta-refresh stub that `fetch` does not follow.
+- Portals return jobs from other cities in a city search. Check each result's own location (`matchLocation` in `sources/location.ts`) instead of tagging it with the searched city.
+- Never put a personal address in the scraper `USER_AGENT`. Websites can echo request headers into their pages, where the lead enrichment would pick it up as the business's contact.
+
 ## Local Database and Deployment
 
 - **Database**: Use the manually managed Podman PostgreSQL database named `postgres-sveltekit` for local development. Treat production database provisioning as separate infrastructure.
