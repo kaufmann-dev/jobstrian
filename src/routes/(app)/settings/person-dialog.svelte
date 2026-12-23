@@ -82,8 +82,8 @@
 				<Form.Legend>Farbe</Form.Legend>
 				<div class="flex flex-wrap gap-3 pt-1">
 					{#each PERSON_COLOR_KEYS as key (key)}
-						{@const color = personColor(key)}
-						{@const selected = $formData.color === key}
+						{const color = $derived(personColor(key))}
+						{const selected = $derived($formData.color === key)}
 						<Form.Control>
 							{#snippet children({ props })}
 								<input

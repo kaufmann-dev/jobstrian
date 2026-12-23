@@ -61,7 +61,7 @@
 					{#if action.loading}
 						<Spinner />
 					{:else if action.icon}
-						{@const Icon = action.icon}
+						{const Icon = $derived(action.icon)}
 						<Icon />
 					{/if}
 					{action.label}

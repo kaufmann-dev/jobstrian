@@ -136,8 +136,8 @@
 				{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
 					<Table.Row class="hover:bg-transparent">
 						{#each headerGroup.headers as header (header.id)}
-							{@const columnMeta = meta(header.column.columnDef)}
-							{@const direction = sortDirection(columnMeta.sort)}
+							{const columnMeta = $derived(meta(header.column.columnDef))}
+							{const direction = $derived(sortDirection(columnMeta.sort))}
 							<Table.Head
 								colspan={header.colSpan}
 								aria-sort={direction}

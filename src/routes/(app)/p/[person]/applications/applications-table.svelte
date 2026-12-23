@@ -163,7 +163,7 @@
 {/snippet}
 
 {#snippet nextStepCell({ application }: { application: ApplicationView })}
-	{@const overdue = isOverdue(application, today)}
+	{const overdue = $derived(isOverdue(application, today))}
 	{#if application.nextStepOn || application.nextStepNote}
 		<div class={overdue ? 'text-destructive' : undefined}>
 			{#if application.nextStepOn}
@@ -189,7 +189,7 @@
 {/snippet}
 
 {#snippet activityCell({ application }: { application: ApplicationView })}
-	{@const activity = lastActivity(application)}
+	{const activity = $derived(lastActivity(application))}
 	{#if activity}
 		<div class="line-clamp-2">{activity.text}</div>
 		<div class="text-xs text-muted-foreground">
@@ -252,7 +252,7 @@
 			{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
 				<Table.Row class="hover:bg-transparent">
 					{#each headerGroup.headers as header (header.id)}
-						{@const columnMeta = meta(header.column.columnDef)}
+						{const columnMeta = $derived(meta(header.column.columnDef))}
 						<Table.Head
 							colspan={header.colSpan}
 							class={[
