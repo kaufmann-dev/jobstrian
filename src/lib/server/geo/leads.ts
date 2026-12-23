@@ -1,8 +1,9 @@
 import { HttpError, type RetryObserver } from '../util/retry';
-import * as cheerio from 'cheerio';
+import { DomUtils } from 'htmlparser2';
 import { and, eq, isNull, ne, or, sql } from 'drizzle-orm';
 import { db } from '../db';
 import { lead, user, type Person } from '../db/schema';
+import { parseHtml, queryAll, textOf } from '../util/html';
 import { fetchText } from '../util/http';
 import { haversineMeters } from '../util/distance';
 import { mapLimit } from '../util/concurrency';
@@ -139,11 +140,9 @@ function collectEmailCandidates(
 	pageUrl: string,
 	blockedEmails = new Set<string>()
 ): ScoredEmailCandidate[] {
-	const $ = cheerio.load(html);
-	$('script, style, noscript, svg').remove();
-	const mailtos = $('a[href^="mailto:"]')
-		.map((_, el) => $(el).attr('href') ?? '')
-		.get();
+	const document = parseHtml(html);
+	for (const el of queryAll(document, 'script, style, noscript, svg')) DomUtils.removeElement(el);
+	const mailtos = queryAll(document, 'a[href^="mailto:"]').map((el) => el.attribs.href);
 	const candidates = new Map<string, ScoredEmailCandidate>();
 	const add = (raw: string, source: 'mailto' | 'text' | 'obfuscated') => {
 		const email = normalizeEmailCandidate(raw);
@@ -153,7 +152,7 @@ function collectEmailCandidates(
 		if (!existing || score > existing.score) candidates.set(email, { email, score });
 	};
 	for (const mailto of mailtos) add(mailto, 'mailto');
-	const text = $('body').text();
+	const text = textOf(queryAll(document, 'body')[0] ?? document);
 	for (const email of text.match(EMAIL_RE) ?? []) add(email, 'text');
 	for (const email of obfuscatedEmails(text)) add(email, 'obfuscated');
 	return [...candidates.values()];
@@ -171,7 +170,6 @@ function linkScore(url: URL, text = '', linked = false): number {
 }
 
 function discoverContactUrls(html: string, baseUrl: URL): string[] {
-	const $ = cheerio.load(html);
 	const urls = new Map<string, number>();
 	const add = (url: URL, score: number) => {
 		if (url.origin !== baseUrl.origin) return;
@@ -182,17 +180,17 @@ function discoverContactUrls(html: string, baseUrl: URL): string[] {
 	for (const path of CONTACT_PATHS) {
 		add(new URL(path, baseUrl.origin), linkScore(new URL(path, baseUrl.origin)));
 	}
-	$('a[href]').each((_, el) => {
-		const href = $(el).attr('href');
-		if (!href || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+	for (const el of queryAll(parseHtml(html), 'a[href]')) {
+		const href = el.attribs.href;
+		if (!href || href.startsWith('mailto:') || href.startsWith('tel:')) continue;
 		try {
 			const url = new URL(href, baseUrl);
-			const score = linkScore(url, $(el).text(), true);
+			const score = linkScore(url, textOf(el), true);
 			if (score > 0) add(url, score);
 		} catch {
 			// Ignore malformed links.
 		}
-	});
+	}
 	return [...urls.entries()]
 		.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
 		.slice(0, MAX_DISCOVERED_EMAIL_PAGES)

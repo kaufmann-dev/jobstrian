@@ -6,4 +6,3 @@ allowBuilds:
 
 overrides:
   '@esbuild-kit/core-utils>esbuild': ^0.28.1
-  cheerio>undici: ^7.30.1

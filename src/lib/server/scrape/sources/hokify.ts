@@ -1,9 +1,9 @@
 import { bumpFailure, toFailureReasons } from '../../run-failures';
 import type { RunPhaseFailureReason } from '../../db/schema';
 import { type RetryObserver } from '../../util/retry';
-import * as cheerio from 'cheerio';
+import { DomUtils } from 'htmlparser2';
 import { fetchText } from '../../util/http';
-import { htmlToText } from '../../util/html';
+import { htmlToText, parseHtml, queryAll, textOf } from '../../util/html';
 import { rethrowIfAbort } from '../abort';
 import type { ProfileQuery, RawListing, ScrapeResult, SourceAdapter } from '../types';
 import { detailPageGone } from './liveness';
@@ -29,19 +29,17 @@ function slug(value: string): string {
 }
 
 function parse(html: string): ParsedItem[] {
-	const $ = cheerio.load(html);
 	const byId = new Map<string, ParsedItem>();
 
-	$('li').each((_, element) => {
-		const card = $(element);
-		const link = card.find('a[href^="/job/"]').first();
-		const href = link.attr('href')?.split('?')[0];
+	for (const card of queryAll(parseHtml(html), 'li')) {
+		const link = queryAll(card, 'a[href^="/job/"]')[0];
+		const href = link?.attribs.href.split('?')[0];
 		const idMatch = href?.match(/^\/job\/([A-Za-z0-9_-]+)$/);
-		const title = link.text().trim();
-		if (!href || !idMatch || !title || byId.has(idMatch[1])) return;
+		const title = textOf(link);
+		if (!href || !idMatch || !title || byId.has(idMatch[1])) continue;
 
-		const company = card.find('[data-cy="companyName"]').first().text().trim();
-		const location = card.find('a[href$="-Jobs"]').first().text().trim();
+		const company = textOf(queryAll(card, '[data-cy="companyName"]')[0]);
+		const location = textOf(queryAll(card, 'a[href$="-Jobs"]')[0]);
 		byId.set(idMatch[1], {
 			externalId: idMatch[1],
 			url: `https://hokify.at${href}`,
@@ -49,7 +47,7 @@ function parse(html: string): ParsedItem[] {
 			company: company || undefined,
 			locationParts: location ? [location] : []
 		});
-	});
+	}
 
 	return [...byId.values()];
 }
@@ -68,8 +66,8 @@ export const hokify: SourceAdapter = {
 			signal,
 			onRetry
 		});
-		const $ = cheerio.load(html);
-		const inner = $('[itemprop="description"]').first().html();
+		const description = queryAll(parseHtml(html), '[itemprop="description"]')[0];
+		const inner = description && DomUtils.getInnerHTML(description);
 		return inner ? htmlToText(inner) : null;
 	},
 	// Removed hokify jobs answer 404/422 on their /job/<id> detail route.

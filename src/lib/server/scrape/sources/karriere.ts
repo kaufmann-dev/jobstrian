@@ -1,9 +1,8 @@
 import { bumpFailure, toFailureReasons } from '../../run-failures';
 import type { RunPhaseFailureReason } from '../../db/schema';
 import { type RetryObserver } from '../../util/retry';
-import * as cheerio from 'cheerio';
 import { fetchText } from '../../util/http';
-import { htmlToText } from '../../util/html';
+import { htmlToText, parseHtml, queryAll, textOf } from '../../util/html';
 import { rethrowIfAbort } from '../abort';
 import type { ProfileQuery, RawListing, ScrapeResult, SourceAdapter } from '../types';
 import { detailPageGone } from './liveness';
@@ -46,23 +45,17 @@ function slugify(keyword: string): string {
 }
 
 function parse(html: string): ParsedItem[] {
-	const $ = cheerio.load(html);
 	const out: ParsedItem[] = [];
-	$('.m-jobsListItem').each((_, el) => {
-		const item = $(el);
-		const link = item.find('a.m-jobsListItem__titleLink').first();
-		const href = link.attr('href');
-		if (!href) return;
+	for (const item of queryAll(parseHtml(html), '.m-jobsListItem')) {
+		const link = queryAll(item, 'a.m-jobsListItem__titleLink')[0];
+		const href = link?.attribs.href;
+		if (!href) continue;
 		const idMatch = href.match(/\/jobs\/(\d+)/);
-		if (!idMatch) return;
-		const title = link.text().trim();
-		if (!title) return;
-		const company = item.find('.m-jobsListItem__companyName').first().text().trim();
-		const locationParts = item
-			.find('.m-jobsListItem__location')
-			.map((_, l) => $(l).text().trim())
-			.get()
-			.filter(Boolean);
+		if (!idMatch) continue;
+		const title = textOf(link);
+		if (!title) continue;
+		const company = textOf(queryAll(item, '.m-jobsListItem__companyName')[0]);
+		const locationParts = queryAll(item, '.m-jobsListItem__location').map(textOf).filter(Boolean);
 		out.push({
 			externalId: idMatch[1],
 			url: href.startsWith('http') ? href : `https://www.karriere.at${href}`,
@@ -70,7 +63,7 @@ function parse(html: string): ParsedItem[] {
 			company: company || undefined,
 			locationParts
 		});
-	});
+	}
 	return out;
 }
 
@@ -88,11 +81,10 @@ export const karriere: SourceAdapter = {
 			signal,
 			onRetry
 		});
-		const $ = cheerio.load(html);
-		for (const el of $('script[type="application/ld+json"]').toArray()) {
+		for (const el of queryAll(parseHtml(html), 'script[type="application/ld+json"]')) {
 			let parsed: unknown;
 			try {
-				parsed = JSON.parse($(el).text());
+				parsed = JSON.parse(textOf(el));
 			} catch {
 				continue;
 			}
