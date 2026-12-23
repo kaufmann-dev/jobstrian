@@ -367,10 +367,10 @@
 			href={applicationsHref}
 			class="block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
 		>
-			<Card.Root class="transition-all hover:-translate-y-0.5 hover:border-primary/40">
+			<Card.Root class="transition-all hover:-translate-y-0.5 hover:border-primary-ink/40">
 				<Card.Content class="space-y-3">
 					<TrackerSummary overview={tracker} />
-					<p class="flex items-center gap-1.5 text-sm font-medium text-primary">
+					<p class="flex items-center gap-1.5 text-sm font-medium text-primary-ink">
 						<ClipboardList class="size-4" />
 						Zu den Bewerbungen
 						<ArrowRight class="size-4" />
@@ -393,11 +393,11 @@
 							class="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
 						>
 							<Card.Root
-								class="h-full py-3 transition-all hover:-translate-y-0.5 hover:border-primary/40 sm:py-5"
+								class="h-full py-3 transition-all hover:-translate-y-0.5 hover:border-primary-ink/40 sm:py-5"
 							>
 								<div class="flex items-center gap-3 px-5 sm:flex-col sm:items-start sm:gap-2">
 									<span
-										class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary sm:size-8"
+										class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary-ink sm:size-8"
 									>
 										<card.icon class="size-4" />
 									</span>

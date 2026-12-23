@@ -93,7 +93,7 @@
 
 			{#if $formData.status === 'accepted'}
 				<p class="flex items-start gap-2 rounded-xl border bg-primary/5 p-3 text-sm">
-					<Info class="mt-0.5 size-4 shrink-0 text-primary" />
+					<Info class="mt-0.5 size-4 shrink-0 text-primary-ink" />
 					Damit endet diese Suche.
 				</p>
 			{/if}

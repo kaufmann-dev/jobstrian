@@ -66,7 +66,7 @@
 
 	function navClass(item: NavItem): string {
 		return isActive(item)
-			? 'bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary dark:bg-primary/15 dark:hover:bg-primary/20'
+			? 'bg-primary/10 text-primary-ink hover:bg-primary/15 hover:text-primary-ink dark:bg-primary/15 dark:hover:bg-primary/20'
 			: 'text-muted-foreground hover:text-foreground';
 	}
 

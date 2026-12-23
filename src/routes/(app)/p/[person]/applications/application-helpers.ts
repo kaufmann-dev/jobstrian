@@ -52,7 +52,7 @@ export function isStrongStatus(status: ApplicationStatus): boolean {
 
 /** Badge colours for accented statuses; the other statuses render as a quiet outline. */
 export const STATUS_BADGE_CLASS: Partial<Record<ApplicationStatus, string>> = {
-	replied: 'bg-primary/10 text-primary dark:bg-primary/20',
+	replied: 'bg-primary/10 text-primary-ink dark:bg-primary/20',
 	interview: 'bg-primary text-primary-foreground',
 	offer: 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950',
 	accepted: 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950'

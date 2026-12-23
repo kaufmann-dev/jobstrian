@@ -59,7 +59,7 @@
 			<ul class="space-y-2">
 				{#each data.scopes as scope (scope.id)}
 					<li class="flex items-start gap-2 text-sm">
-						<ShieldCheck class="mt-0.5 size-4 shrink-0 text-primary" />
+						<ShieldCheck class="mt-0.5 size-4 shrink-0 text-primary-ink" />
 						<span>{scope.description}</span>
 					</li>
 				{/each}

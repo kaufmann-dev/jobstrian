@@ -90,7 +90,7 @@
 		<div class="px-5 py-4">
 			<div class="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3 sm:flex-nowrap">
 				<div class="order-1 flex min-w-0 flex-1 items-center gap-2">
-					{#if active}<Spinner class="size-4 shrink-0 text-primary" />{/if}
+					{#if active}<Spinner class="size-4 shrink-0 text-primary-ink" />{/if}
 					<Card.Title class="min-w-0 truncate text-base leading-snug">{title}</Card.Title>
 				</div>
 
@@ -147,7 +147,7 @@
 											<div class="flex items-center justify-between gap-3">
 												<div class="flex min-w-0 items-center gap-2.5">
 													{#if phase.state === 'running'}
-														<Spinner class="size-4 shrink-0 text-primary" />
+														<Spinner class="size-4 shrink-0 text-primary-ink" />
 													{:else if phase.state === 'done'}
 														<Check class="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
 													{:else if phase.state === 'warning'}
