@@ -18,7 +18,7 @@ pnpm exec playwright install chromium   # required for browser-backed portal ada
 Copy `.env.example` to `.env` and fill in the required values (see [Environment Variables](#environment-variables) for details):
 
 ```bash
-DATABASE_URL="postgres://postgres:postgres@localhost:5432/jobstrian"
+DATABASE_URL="postgres://postgres:postgres@localhost:5437/jobstrian"
 ORIGIN="http://localhost:5173"
 BETTER_AUTH_SECRET="…"                   # openssl rand -hex 32
 OIDC_ISSUER="https://identity.example.com/realms/admins"
@@ -32,9 +32,9 @@ If using the local Podman command below, also set `POSTGRES_USER`, `POSTGRES_PAS
 ### 3. Database (Podman)
 
 ```bash
-podman run --name postgres-sveltekit --env-file .env \
-  --publish 5432:5432 \
-  --volume postgres-sveltekit-data:/var/lib/postgresql/data \
+podman run --name jobstrian-postgres --env-file .env \
+  --publish 5437:5432 \
+  --volume jobstrian-postgres-data:/var/lib/postgresql \
   --detach postgres:18-alpine
 
 pnpm db:migrate
